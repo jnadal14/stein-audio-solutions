@@ -3,48 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Jacob Nadal — The Traversal</title>
-    <link rel="icon" type="image/jpeg" href="FAVICON.jpg">
-    <link rel="apple-touch-icon" href="FAVICON.jpg">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>Stein Audio Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Darker+Grotesque:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-primary: #ffffff;
-            --bg-secondary: #fafafa;
-            --bg-sidebar: #f5f5f5;
-            --text-primary: #1a1a1a;
-            --text-secondary: #4a4a4a;
-            --text-muted: #7a7a7a;
-            --accent: #2a2a2a;
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111;
+            --bg-sidebar: #060606;
+            --bg-card: #151515;
+            --text-primary: #e8e8e8;
+            --text-secondary: #b0b0b0;
+            --text-muted: #777;
+            --accent: #fff;
+            --glow: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.08);
             --font-display: 'Cormorant Garamond', serif;
             --font-body: 'Darker Grotesque', sans-serif;
-            --sidebar-width: 280px;
+            --topbar-height: 74px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        *:focus {
-            outline: none !important;
-        }
-
-        button:focus,
-        a:focus,
-        img:focus,
-        video:focus {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-
-        html, body {
-            height: 100%;
-            overflow: hidden;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        *:focus { outline: none !important; }
+        button:focus, a:focus { outline: none !important; box-shadow: none !important; }
+        html, body { height: 100%; overflow: hidden; }
 
         body {
             font-family: var(--font-body);
@@ -53,215 +37,617 @@
             line-height: 1.6;
         }
 
-        /* Layout Container */
-        .layout {
-            display: flex;
-            height: 100vh;
-        }
+        .layout { height: 100vh; }
 
-        /* Sidebar Navigation */
-        .sidebar {
-            width: var(--sidebar-width);
-            min-width: var(--sidebar-width);
-            height: 100vh;
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+        /* ── Topbar ── */
+        .topbar {
+            width: 100%;
+            height: var(--topbar-height);
             background: var(--bg-sidebar);
-            border-right: 1px solid #e0e0e0;
+            border-bottom: 1px solid var(--border);
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: space-between;
-            padding: 3rem 2.5rem;
+            padding: 0 3rem;
             position: fixed;
-            left: 0;
             top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
         }
 
-        .sidebar-header .logo {
+        .topbar .logo {
             font-family: var(--font-display);
-            font-size: 1.6rem;
+            font-size: 1.7rem;
             font-weight: 500;
+            letter-spacing: 0.2em;
             color: var(--text-primary);
             text-decoration: none;
-            display: block;
-            margin-bottom: 0.5rem;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
-        .sidebar-header .brand {
-            font-family: var(--font-display);
-            font-size: 1rem;
-            font-style: italic;
-            color: var(--text-muted);
-            letter-spacing: 0.05em;
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
         }
 
         .nav-links {
             list-style: none;
             display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
+            align-items: center;
+            gap: 2.25rem;
         }
 
         .nav-links a {
             font-family: var(--font-body);
-            font-size: 1.05rem;
+            font-size: 1.3rem;
             font-weight: 500;
-            letter-spacing: 0.03em;
-            color: var(--text-secondary);
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
             text-decoration: none;
-            padding: 0.6rem 0;
-            display: block;
+            padding: 0.4rem 0;
             position: relative;
             transition: color 0.3s ease;
+            cursor: pointer;
         }
 
-        .nav-links a::before {
+        .nav-links a::after {
             content: '';
             position: absolute;
-            left: -1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 3px;
-            height: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
             background: var(--accent);
-            transition: height 0.3s ease;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
         }
 
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
+        .nav-links a:hover { color: var(--text-primary); }
 
         .nav-links a.active {
-            color: var(--text-primary);
+            color: var(--accent);
             font-weight: 600;
         }
 
-        .nav-links a.active::before {
-            height: 20px;
+        .nav-links a.active::after {
+            transform: scaleX(1);
+            transform-origin: left;
         }
 
-        .sidebar-footer {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            letter-spacing: 0.02em;
+        .deep-cuts-trigger {
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            color: rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+            transition: color 0.5s ease;
+            text-decoration: none;
+            font-family: var(--font-body);
+            margin-left: 1rem;
         }
 
-        .sidebar-footer p {
-            margin-bottom: 0.3rem;
-        }
+        .deep-cuts-trigger:hover { color: var(--text-muted); }
 
-        .sidebar-footer a:hover {
-            color: var(--accent);
-        }
-
-        /* Main Content Area */
+        /* ── Main Content ── */
         .main-content {
-            flex: 1;
-            margin-left: var(--sidebar-width);
-            height: 100vh;
+            margin-top: var(--topbar-height);
+            height: calc(100vh - var(--topbar-height));
             position: relative;
         }
 
-        /* Content Panels */
         .panel {
             position: absolute;
             inset: 0;
             opacity: 0;
             visibility: hidden;
-            transition: opacity 0.5s ease, visibility 0.5s ease;
+            transition: opacity 0.6s ease, visibility 0.6s ease, transform 0.6s ease;
+            transform: translateY(8px);
         }
 
         .panel.active {
             opacity: 1;
             visibility: visible;
+            transform: translateY(0);
         }
 
-        /* Overview Panel - Gallery */
-        #overview {
+        /* ── Home Panel ── */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            background: var(--bg-primary);
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255,255,255,0.025) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .hero {
+            text-align: center;
+            max-width: 900px;
             padding: 2rem;
+            position: relative;
+            z-index: 1;
+            margin: auto;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 8rem;
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+            color: var(--accent);
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 1s;
+        }
+
+        .hero-subtitle {
+            font-family: var(--font-body);
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 3.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 1.3s;
+        }
+
+        .waveform {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            height: 100px;
+            margin: 0 auto 3.5rem;
+            opacity: 0;
+            animation: fadeIn 1.5s ease forwards;
+            animation-delay: 1.6s;
+        }
+
+        .waveform .bar {
+            width: 3px;
+            border-radius: 2px;
+            background: var(--accent);
+            opacity: 0.6;
+            animation: wave 1.4s ease-in-out infinite alternate;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
+            transition: opacity 0.6s ease, box-shadow 0.6s ease;
+        }
+
+        .waveform .bar:nth-child(odd) { opacity: 0.4; }
+        .waveform .bar:nth-child(3n) { opacity: 0.7; }
+        .waveform .bar:nth-child(5n) { opacity: 0.3; }
+
+        .waveform:hover .bar {
+            opacity: 0.8;
+            box-shadow: 0 0 18px rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-tagline {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--text-secondary);
+            margin-bottom: 4rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 2s;
+        }
+
+        .hero-credits {
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 2.4s;
+        }
+
+        .hero-credits-label {
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero-artists {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--text-primary);
+            letter-spacing: 0.02em;
+        }
+
+        .hero-artists .divider {
+            margin: 0 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        @keyframes wave {
+            0% { height: 6px; }
+            100% { height: 80px; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ── Section Waveform Accent ── */
+        .section-waveform {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 20px;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-waveform span {
+            width: 2px;
+            border-radius: 1px;
+            background: var(--accent);
+            opacity: 0.25;
+            animation: sectionWave 1.4s ease-in-out infinite alternate;
+        }
+
+        .section-waveform span:nth-child(1) { animation-delay: 0s; height: 6px; }
+        .section-waveform span:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+        .section-waveform span:nth-child(3) { animation-delay: 0.3s; height: 10px; }
+        .section-waveform span:nth-child(4) { animation-delay: 0.1s; height: 18px; }
+        .section-waveform span:nth-child(5) { animation-delay: 0.25s; height: 8px; }
+
+        @keyframes sectionWave {
+            0% { opacity: 0.15; }
+            100% { opacity: 0.5; }
+        }
+
+        /* ── Credits Panel ── */
+        #credits, #deepcuts {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 5rem 4rem;
             overflow-y: auto;
             background: var(--bg-primary);
         }
 
-        .gallery-grid {
-            column-count: 3;
-            column-gap: 0.75rem;
-            /* Fix for layout jumping on load */
-            opacity: 0;
-            transition: opacity 0.3s ease;
+        .credits-container, .deepcuts-container {
+            max-width: 850px;
+            width: 100%;
         }
 
-        .gallery-grid.loaded {
-            opacity: 1;
+        .credits-header, .deepcuts-header {
+            margin-bottom: 3.5rem;
         }
 
-        .gallery-item {
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-            border-radius: 2px;
+        .credits-header h2, .deepcuts-header h2 {
+            font-family: var(--font-display);
+            font-size: 3.8rem;
+            font-weight: 400;
             margin-bottom: 0.75rem;
-            break-inside: avoid;
-            display: block;
-            outline: none;
         }
 
-        .gallery-item:focus {
-            outline: none;
+        .credits-intro, .deepcuts-intro {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
         }
 
-        .gallery-item img {
+        .credit-group {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .credit-group:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .credit-group-name {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .credit-group-project {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .credit-track {
+            display: grid;
+            grid-template-columns: 52px 1fr auto auto;
+            gap: 1rem;
+            align-items: center;
+            padding: 0.6rem 0.75rem;
+            margin: 0 -0.75rem;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .credit-track.no-art {
+            grid-template-columns: 1fr auto auto;
+        }
+
+        .credit-track:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .credit-track-art {
+            width: 52px;
+            height: 52px;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .credit-track-art img {
             width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            outline: none;
-        }
-
-        .gallery-item img:focus {
-            outline: none;
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.03);
-        }
-
-        .gallery-video {
-            break-inside: avoid;
-        }
-
-        .gallery-video {
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .gallery-video video {
-            width: 100%;
-            height: auto;
+            height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            cursor: pointer;
-            pointer-events: auto;
-            -webkit-tap-highlight-color: transparent;
-            outline: none;
-            background: #1a1a1a;
-            min-height: 120px;
+            filter: grayscale(0.15);
+            transition: filter 0.3s ease;
         }
 
-        .gallery-video video:focus {
-            outline: none;
+        .credit-track:hover .credit-track-art img {
+            filter: grayscale(0);
         }
 
-        .gallery-video:hover video {
-            transform: scale(1.03);
+        .credit-track-title {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+            min-width: 0;
         }
 
-        /* About Panel */
+        .credit-track-role {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .credit-track-link {
+            color: var(--text-muted);
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: flex;
+            align-items: center;
+            margin-left: 1rem;
+            flex-shrink: 0;
+            text-decoration: none;
+        }
+
+        .credit-track-link:hover {
+            color: #1DB954;
+            transform: scale(1.15);
+        }
+
+        .credit-track.unverified {
+            opacity: 0.45;
+        }
+
+        .credit-track.unverified:hover {
+            opacity: 0.65;
+        }
+
+        .deepcuts-section-label {
+            font-size: 1.05rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            margin-top: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ── Services Panel ── */
+        #services {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 5rem 4rem;
+            overflow-y: auto;
+            background: var(--bg-primary);
+        }
+
+        .services-container {
+            max-width: 860px;
+            width: 100%;
+        }
+
+        .services-container > h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .services-intro {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 4rem;
+        }
+
+        .service-block {
+            margin-bottom: 4rem;
+            padding-bottom: 4rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .service-block:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .service-block h3 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .service-block > p {
+            font-size: 1.5rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 720px;
+        }
+
+        .service-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .service-list li {
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            transition: border-color 0.3s ease, color 0.3s ease;
+        }
+
+        .service-list li:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+        }
+
+        .installations-section { margin-top: 1rem; }
+
+        .installations-section > h3 {
+            font-family: var(--font-display);
+            font-size: 2.8rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .installations-intro {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        .installations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .installation-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .installation-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        .installation-logo {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0e0e0e;
+        }
+
+        .installation-logo img {
+            max-width: 60%;
+            max-height: 60%;
+            object-fit: contain;
+            display: block;
+            filter: brightness(0.9);
+            transition: filter 0.4s ease;
+        }
+
+        .installation-item:hover .installation-logo img {
+            filter: brightness(1.1);
+        }
+
+        .installation-info { padding: 1.5rem; }
+
+        .installation-name {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+
+        .installation-location {
+            font-size: 1.05rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .installation-desc {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ── About Panel ── */
         #about {
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 6rem 4rem;
-            background: var(--bg-secondary);
+            background: var(--bg-primary);
             overflow-y: auto;
         }
 
@@ -279,37 +665,20 @@
             gap: 2rem;
         }
 
-        .about-photo {
-            width: 100%;
-            position: relative;
-        }
+        .about-photo { width: 100%; position: relative; }
 
         .about-photo img {
             width: 100%;
             height: auto;
-            border-radius: 4px;
-            box-shadow: 0 12px 40px rgba(26, 58, 74, 0.2);
+            border-radius: 6px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
         }
 
-        .about-featured {
-            width: 100%;
-            margin-top: 2rem;
-        }
-
-        .about-featured img {
-            width: 100%;
-            height: auto;
-            border-radius: 4px;
-            box-shadow: 0 8px 30px rgba(26, 58, 74, 0.15);
-        }
-
-        .about-content {
-            padding-top: 1rem;
-        }
+        .about-content { padding-top: 1rem; }
 
         .about-content h2 {
             font-family: var(--font-display);
-            font-size: 3.5rem;
+            font-size: 4rem;
             font-weight: 400;
             margin-bottom: 2.5rem;
             letter-spacing: -0.01em;
@@ -317,137 +686,25 @@
         }
 
         .about-content p {
-            font-size: 1.15rem;
+            font-size: 1.55rem;
             font-weight: 400;
             line-height: 1.9;
-            color: var(--text-primary);
+            color: var(--text-secondary);
             margin-bottom: 1.8rem;
         }
 
         .about-content .secret-text {
             font-size: 0.85rem;
-            color: #fafafa;
+            color: var(--bg-primary);
             transition: color 0.5s ease;
             cursor: default;
             user-select: none;
             margin-top: 2rem;
         }
 
-        .about-content .secret-text:hover {
-            color: var(--text-primary);
-        }
+        .about-content .secret-text:hover { color: var(--text-secondary); }
 
-        /* Work Panel */
-        #work {
-            display: flex;
-            align-items: flex-start;
-            justify-content: center;
-            padding: 4rem 2rem;
-            overflow-y: auto;
-            background: var(--bg-primary);
-        }
-
-        .work-container {
-            max-width: 1100px;
-            width: 100%;
-        }
-
-        .work-container h2 {
-            font-family: var(--font-display);
-            font-size: 2.5rem;
-            font-weight: 400;
-            margin-bottom: 2rem;
-            letter-spacing: -0.01em;
-            text-align: center;
-        }
-
-        .work-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .work-item {
-            background: #fff;
-            border: 1px solid rgba(26, 58, 74, 0.08);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .work-item:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(26, 58, 74, 0.12);
-        }
-
-        .work-item-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 1rem;
-            border-bottom: 1px solid rgba(26, 58, 74, 0.08);
-        }
-
-        .work-item-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--bg-sidebar);
-            overflow: hidden;
-        }
-
-        .work-item-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .work-item-username {
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .work-item-image {
-            width: 100%;
-            aspect-ratio: 1;
-            overflow: hidden;
-            background: var(--bg-sidebar);
-            position: relative;
-        }
-
-        .work-item-image img,
-        .work-item-image video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .work-item-content {
-            padding: 1rem;
-        }
-
-        .work-item-caption {
-            font-size: 0.95rem;
-            line-height: 1.5;
-            color: var(--text-primary);
-            margin-bottom: 0.5rem;
-        }
-
-        .work-item-link {
-            display: inline-block;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .work-item-link:hover {
-            color: var(--accent);
-        }
-
-        /* Contact Panel */
+        /* ── Contact Panel ── */
         #contact {
             display: flex;
             align-items: center;
@@ -456,30 +713,26 @@
             background: var(--bg-primary);
         }
 
-        .contact-content {
-            text-align: left;
-        }
+        .contact-content { text-align: left; }
 
         .contact-content h2 {
             font-family: var(--font-display);
-            font-size: 3rem;
+            font-size: 4rem;
             font-weight: 400;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
             letter-spacing: -0.01em;
         }
 
         .contact-content a {
-            font-size: 1.4rem;
+            font-size: 2.2rem;
             font-weight: 400;
-            color: var(--text-primary);
+            color: var(--text-secondary);
             text-decoration: none;
             position: relative;
             transition: color 0.3s ease;
         }
 
-        .contact-content a:hover {
-            color: var(--accent);
-        }
+        .contact-content a:hover { color: var(--accent); }
 
         .contact-content a::after {
             content: '';
@@ -500,531 +753,583 @@
         }
 
         .contact-location {
-            margin-top: 1.5rem;
-            font-size: 1rem;
+            margin-top: 2rem;
+            font-size: 1.4rem;
             letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--text-muted);
         }
 
-        /* Lightbox */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(26, 58, 74, 0.95);
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
-            cursor: zoom-out;
-        }
-
-        .lightbox.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .lightbox img {
-            max-width: 90vw;
-            max-height: 90vh;
-            object-fit: contain;
-            transform: scale(0.95);
-            transition: transform 0.4s ease;
-        }
-
-        .lightbox.active img {
-            transform: scale(1);
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 2rem;
-            right: 2rem;
-            font-size: 1rem;
-            letter-spacing: 0.1em;
-            color: rgba(255, 255, 255, 0.7);
-            background: none;
-            border: none;
-            cursor: pointer;
-            transition: color 0.3s ease;
-        }
-
-        .lightbox-close:hover {
-            color: #fff;
-        }
-
-        /* Page Loader */
+        /* ── Page Loader ── */
         .page-loader {
             position: fixed;
             inset: 0;
-            background: var(--bg-secondary);
+            background: #000;
             z-index: 3000;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
         }
 
-        .page-loader.loaded {
-            opacity: 0;
-            visibility: hidden;
+        .page-loader.loaded { opacity: 0; visibility: hidden; }
+
+        .loader-waveform {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 40px;
         }
 
-        .loader-text {
-            font-family: var(--font-display);
-            font-size: 1.5rem;
-            font-weight: 400;
-            letter-spacing: 0.1em;
-            color: var(--text-primary);
-            animation: pulse 1.5s ease-in-out infinite;
+        .loader-waveform span {
+            width: 3px;
+            border-radius: 2px;
+            background: var(--accent);
+            animation: loaderWave 0.8s ease-in-out infinite alternate;
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 1; }
+        .loader-waveform span:nth-child(1) { animation-delay: 0s; }
+        .loader-waveform span:nth-child(2) { animation-delay: 0.1s; }
+        .loader-waveform span:nth-child(3) { animation-delay: 0.2s; }
+        .loader-waveform span:nth-child(4) { animation-delay: 0.1s; }
+        .loader-waveform span:nth-child(5) { animation-delay: 0s; }
+
+        @keyframes loaderWave {
+            0% { height: 8px; opacity: 0.3; }
+            100% { height: 35px; opacity: 1; }
         }
 
-        /* Mobile Responsive */
+        /* ── Responsive ── */
+
+        /* Large tablets & small desktops */
         @media (max-width: 1200px) {
-            .gallery-grid {
-                column-count: 2;
-            }
+            .hero-title { font-size: 5.5rem; }
+            .installations-grid { grid-template-columns: 1fr; }
         }
 
+        /* Tablets (landscape & portrait) */
+        @media (max-width: 960px) {
+            .topbar { padding: 0 2rem; }
+            .nav-links { gap: 1.5rem; }
+            .nav-links a { font-size: 1.15rem; }
+
+            .hero-title { font-size: 4.5rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .hero-tagline { font-size: 1.5rem; }
+
+            #credits, #deepcuts { padding: 5rem 2.5rem; }
+            #services { padding: 5rem 2.5rem; }
+            #about { padding: 5rem 2.5rem; }
+            #contact { padding: 4rem 2.5rem; }
+
+            .about-wrapper { grid-template-columns: 1fr; gap: 2.5rem; }
+            .about-photo img { max-width: 320px; margin: 0 auto; display: block; }
+            .about-content { text-align: center; padding-top: 0; }
+        }
+
+        /* Phones (landscape & large phones) */
         @media (max-width: 768px) {
-            :root {
-                --sidebar-width: 100%;
-            }
+            :root { --topbar-height: auto; }
 
-            .layout {
-                flex-direction: column;
-            }
-
-            /* Mobile header - STACKED layout to prevent any overlap */
-            .sidebar {
-                width: 100%;
+            .topbar {
                 height: auto;
-                position: fixed;
-                top: 0;
-                left: 0;
-                right: 0;
+                flex-direction: column;
+                align-items: flex-start;
                 padding: 1rem 1.5rem;
                 padding-top: max(1rem, env(safe-area-inset-top));
                 padding-left: max(1.5rem, env(safe-area-inset-left));
                 padding-right: max(1.5rem, env(safe-area-inset-right));
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.75rem;
-                z-index: 1000;
-                background: var(--bg-sidebar);
-                border-bottom: 1px solid #e0e0e0;
+                gap: 0.6rem;
             }
 
-            .sidebar > div:first-child {
-                width: 100%;
-            }
+            .topbar .logo { font-size: 1.4rem; }
+            .topbar-right { width: 100%; }
 
-            .sidebar-header {
-                display: block;
-            }
-
-            .sidebar-header .logo {
-                font-size: 1.4rem;
-                margin-bottom: 0;
-            }
-
-            .sidebar-header .brand {
-                display: none;
-            }
-
-            nav {
-                width: 100%;
-            }
-
-            .nav-links {
-                flex-direction: row;
-                gap: 1.5rem;
-                flex-wrap: wrap;
-            }
-
-            .nav-links a {
-                font-size: 1rem;
-                padding: 0.3rem 0;
-            }
-
-            .nav-links a::before {
-                display: none;
-            }
-
-            .nav-links a.active {
-                border-bottom: 2px solid var(--accent);
-            }
-
-            .sidebar-footer {
-                display: none;
-            }
+            .nav-links { gap: 1.25rem; flex-wrap: wrap; }
+            .nav-links a { font-size: 1.15rem; padding: 0.3rem 0; }
+            .deep-cuts-trigger { display: none; }
 
             .main-content {
-                margin-left: 0;
+                margin-top: 0;
                 padding-top: 0;
                 height: 100vh;
             }
 
             .panel {
-                padding-top: 130px;
+                padding-top: 110px;
                 padding-bottom: max(3rem, env(safe-area-inset-bottom));
             }
 
-            #overview {
-                padding-top: 130px;
-                padding-left: 1rem;
-                padding-right: 1rem;
-                padding-bottom: max(6rem, calc(env(safe-area-inset-bottom) + 4rem));
-            }
+            #home { padding-top: 110px; }
+            .hero-title { font-size: 4rem; }
+            .hero-subtitle { font-size: 1.2rem; letter-spacing: 0.2em; }
+            .waveform { height: 70px; margin-bottom: 2.5rem; }
+            .waveform .bar:nth-child(n+16) { display: none; }
+            .hero-tagline { font-size: 1.4rem; margin-bottom: 3rem; }
+            .hero-artists { font-size: 1.5rem; }
+            .hero-artists .divider { margin: 0 0.6rem; }
+            .hero-credits-label { font-size: 0.95rem; }
 
-            .gallery-grid {
-                column-count: 1;
-            }
+            #credits, #deepcuts { padding: 110px 1.5rem 4rem; }
+            .credits-header h2, .deepcuts-header h2 { font-size: 2.8rem; }
+            .credits-intro, .deepcuts-intro { font-size: 1.3rem; }
+            .credit-group-name { font-size: 2rem; }
+            .credit-group-project { font-size: 1.15rem; }
+            .credit-track { grid-template-columns: 46px 1fr auto auto; gap: 0.7rem; }
+            .credit-track.no-art { grid-template-columns: 1fr auto auto; }
+            .credit-track-art { width: 46px; height: 46px; }
+            .credit-track-title { font-size: 1.25rem; }
+            .credit-track-role { font-size: 0.9rem; }
 
-            #about, #contact {
-                padding: 130px 1.5rem 3rem 1.5rem;
-                padding-bottom: max(3rem, env(safe-area-inset-bottom));
-                min-height: auto;
-            }
+            #services { padding: 110px 1.5rem 4rem; }
+            .services-container > h2 { font-size: 2.8rem; }
+            .services-intro { font-size: 1.3rem; }
+            .service-block h3 { font-size: 2.2rem; }
+            .service-block > p { font-size: 1.3rem; }
+            .service-list li { font-size: 1rem; padding: 0.65rem 1.2rem; }
+            .installations-section > h3 { font-size: 2.2rem; }
+            .installations-intro { font-size: 1.3rem; }
+            .installations-grid { grid-template-columns: 1fr; }
+            .installation-name { font-size: 1.7rem; }
+            .installation-desc { font-size: 1.15rem; }
 
-            .about-wrapper {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
+            #about { padding: 110px 1.5rem 3rem; }
+            .about-wrapper { grid-template-columns: 1fr; gap: 2rem; }
+            .about-photo img { max-width: 260px; margin: 0 auto; display: block; }
+            .about-content { text-align: center; padding-top: 0; }
+            .about-content h2 { font-size: 2.8rem; margin-bottom: 1.5rem; }
+            .about-content p { font-size: 1.25rem; }
 
-            .about-left {
-                gap: 1.5rem;
-            }
+            #contact { padding: 110px 1.5rem 3rem; }
+            .contact-content h2 { font-size: 2.8rem; }
+            .contact-content a { font-size: 1.6rem; }
+            .contact-location { font-size: 1.15rem; }
+        }
 
-            .about-photo img {
-                width: 180px;
-                max-width: 60vw;
-                margin: 0 auto;
-                display: block;
-            }
+        /* Small phones (iPhone SE, iPhone mini, etc. — 375px and below) */
+        @media (max-width: 420px) {
+            .topbar { padding: 0.8rem 1rem; gap: 0.5rem; }
+            .topbar .logo { font-size: 1.3rem; }
+            .nav-links { gap: 0.9rem; }
+            .nav-links a { font-size: 1.05rem; }
 
-            .about-featured {
-                margin-top: 1rem;
-            }
+            .panel { padding-top: 100px; }
+            #home { padding-top: 100px; }
 
-            .about-content {
-                text-align: center;
-                padding-top: 0;
-            }
+            .hero { padding: 1.5rem; }
+            .hero-title { font-size: 3rem; }
+            .hero-subtitle { font-size: 1.05rem; letter-spacing: 0.15em; }
+            .waveform { height: 50px; gap: 3px; margin-bottom: 2rem; }
+            .waveform .bar:nth-child(n+12) { display: none; }
+            .hero-tagline { font-size: 1.15rem; margin-bottom: 2.5rem; }
+            .hero-credits-label { font-size: 0.85rem; }
+            .hero-artists { font-size: 1.2rem; }
+            .hero-artists .divider { margin: 0 0.4rem; }
 
-            .about-content h2 {
-                font-size: 2.5rem;
-                margin-bottom: 1.5rem;
-            }
+            #credits, #deepcuts { padding: 100px 1rem 3rem; }
+            .credits-header h2, .deepcuts-header h2 { font-size: 2.2rem; }
+            .credits-intro, .deepcuts-intro { font-size: 1.15rem; }
+            .credit-group-name { font-size: 1.7rem; }
+            .credit-group-project { font-size: 1rem; }
+            .credit-track { grid-template-columns: 40px 1fr auto; gap: 0.5rem; padding: 0.5rem 0.4rem; margin: 0 -0.4rem; }
+            .credit-track.no-art { grid-template-columns: 1fr auto; }
+            .credit-track-art { width: 40px; height: 40px; }
+            .credit-track-title { font-size: 1.1rem; }
+            .credit-track-role { display: none; }
+            .credit-track-link { margin-left: 0; }
 
-            .about-content p {
-                font-size: 1.05rem;
-            }
+            #services { padding: 100px 1rem 3rem; }
+            .services-container > h2 { font-size: 2.2rem; }
+            .services-intro { font-size: 1.15rem; }
+            .service-block { margin-bottom: 3rem; padding-bottom: 3rem; }
+            .service-block h3 { font-size: 1.8rem; }
+            .service-block > p { font-size: 1.15rem; }
+            .service-list { gap: 0.5rem; }
+            .service-list li { font-size: 0.9rem; padding: 0.55rem 1rem; }
+            .installations-section > h3 { font-size: 1.8rem; }
+            .installations-intro { font-size: 1.15rem; }
+            .installation-name { font-size: 1.5rem; }
+            .installation-location { font-size: 0.9rem; }
+            .installation-desc { font-size: 1.05rem; }
 
-            .about-content h2,
-            .contact-content h2 {
-                font-size: 2rem;
-            }
+            #about { padding: 100px 1rem 3rem; }
+            .about-photo img { max-width: 200px; }
+            .about-content h2 { font-size: 2.2rem; }
+            .about-content p { font-size: 1.1rem; }
 
-            #work {
-                padding: 130px 1rem 6rem 1rem;
-                padding-bottom: max(6rem, calc(env(safe-area-inset-bottom) + 4rem));
-            }
-
-            .work-container {
-                max-width: 100%;
-            }
-
-            .work-container h2 {
-                font-size: 2rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .work-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
+            #contact { padding: 100px 1rem 3rem; }
+            .contact-content h2 { font-size: 2.2rem; }
+            .contact-content a { font-size: 1.3rem; }
+            .contact-location { font-size: 1rem; }
         }
     </style>
 </head>
 <body>
-    <!-- Page Loader -->
     <div class="page-loader">
-        <span class="loader-text">The Traversal</span>
+        <div class="loader-waveform" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
     </div>
 
     <div class="layout">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div>
-                <div class="sidebar-header">
-                    <a href="#" class="logo" data-panel="overview">Jacob Nadal</a>
-                    <span class="brand">The Traversal</span>
-                </div>
+        <header class="topbar">
+            <a class="logo" data-panel="home">SAS</a>
+            <div class="topbar-right">
+                <nav>
+                    <ul class="nav-links">
+                        <li><a data-panel="home" class="active">Home</a></li>
+                        <li><a data-panel="credits">Credits</a></li>
+                        <li><a data-panel="services">Services</a></li>
+                        <li><a data-panel="about">About</a></li>
+                        <li><a data-panel="contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <a class="deep-cuts-trigger" data-panel="deepcuts">deep cuts</a>
             </div>
+        </header>
 
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#" data-panel="overview" class="active">Overview</a></li>
-                    <li><a href="#" data-panel="work">Work</a></li>
-                    <li><a href="#" data-panel="about">About</a></li>
-                    <li><a href="#" data-panel="contact">Contact</a></li>
-                </ul>
-            </nav>
-
-            <div class="sidebar-footer">
-                <a href="https://www.instagram.com/thetraversal/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--text-muted); transition: color 0.3s ease; margin-bottom: 0.5rem;">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                    </svg>
-                    @thetraversal
-                </a>
-                <p>© 2025</p>
-                <p>Vancouver, BC</p>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
         <main class="main-content">
-            <!-- Overview Panel - Gallery -->
-            <section id="overview" class="panel active">
-                <div class="gallery-grid">
-                    <!-- 1.jpg first, then videos spaced every 4 items (3 images between each) -->
-                    <div class="gallery-item"><img src="IMAGES/1.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000000410017.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000000400017.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/AWAGA_1.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000000410022.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/5.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/2.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000021230009.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/SAS_1.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000034680028.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000034440031.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/3.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/Fire_lookout_1.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000000410013.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/002678200019.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000027940006.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/abott_2.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000034470019.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000034470017.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/4.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/Icefileds_1.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000027940020.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000050430017.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000088690018.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/abott_1.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000027930016.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000034430022.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000027940011.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000050430035.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000027940035.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000034450021.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000000410028.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/Fire_lookout_2.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000000420033.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000034470023.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/Icefileds_2.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000027940021.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000007060035.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000034470027.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item gallery-video">
-                        <video src="CLIPS/SAS_2.mp4" muted loop playsinline preload="auto"></video>
-                    </div>
-                    <div class="gallery-item"><img src="IMAGES/000021240018.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                    <div class="gallery-item"><img src="IMAGES/000072930031-2.jpg" alt="The Traversal - Film Photography" loading="lazy"></div>
-                </div>
-            </section>
+            <!-- Home -->
+            <section id="home" class="panel active">
+                <div class="hero">
+                    <h1 class="hero-title">Stein</h1>
+                    <p class="hero-subtitle">Audio Solutions</p>
 
-            <!-- Work Panel -->
-            <section id="work" class="panel">
-                <div class="work-container">
-                    <h2>Work</h2>
-                    
-                    <div class="work-grid">
-                        <!-- S'WICH X AUDIO-TECHNICA -->
-                        <a href="https://www.instagram.com/p/C3i_pjXPkxk/" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                            <div class="work-item">
-                                <div class="work-item-header">
-                                    <div class="work-item-avatar">
-                                        <img src="IMAGES/WORK/SWICH_LOGO.jpg" alt="S'WICH Bondi Beach">
-                                    </div>
-                                    <div class="work-item-username">@eatswich</div>
-                                </div>
-                                <div class="work-item-image">
-                                    <video class="work-video" src="CLIPS/WORK/SWICHXAUDIOTECHNICA.mp4" muted loop playsinline preload="auto"></video>
-                                </div>
-                                <div class="work-item-content">
-                                    <p class="work-item-caption">
-                                        <strong>S'WICH X AUDIO-TECHNICA</strong><br>
-                                        Video production for a promotional campaign between S'WICH, a restaurant in Bondi Beach, and Audio-Technica.
-                                    </p>
-                                    <span class="work-item-link">View on Instagram →</span>
-                                </div>
-                            </div>
-                        </a>
+                    <div class="waveform" aria-hidden="true">
+                        <span class="bar" style="animation-delay: 0s; animation-duration: 1.2s;"></span>
+                        <span class="bar" style="animation-delay: 0.12s; animation-duration: 1.5s;"></span>
+                        <span class="bar" style="animation-delay: 0.28s; animation-duration: 1.1s;"></span>
+                        <span class="bar" style="animation-delay: 0.06s; animation-duration: 1.6s;"></span>
+                        <span class="bar" style="animation-delay: 0.42s; animation-duration: 1.3s;"></span>
+                        <span class="bar" style="animation-delay: 0.18s; animation-duration: 1.0s;"></span>
+                        <span class="bar" style="animation-delay: 0.35s; animation-duration: 1.7s;"></span>
+                        <span class="bar" style="animation-delay: 0.08s; animation-duration: 1.4s;"></span>
+                        <span class="bar" style="animation-delay: 0.5s; animation-duration: 1.2s;"></span>
+                        <span class="bar" style="animation-delay: 0.22s; animation-duration: 1.6s;"></span>
+                        <span class="bar" style="animation-delay: 0.4s; animation-duration: 1.1s;"></span>
+                        <span class="bar" style="animation-delay: 0.15s; animation-duration: 1.5s;"></span>
+                        <span class="bar" style="animation-delay: 0.32s; animation-duration: 1.3s;"></span>
+                        <span class="bar" style="animation-delay: 0.02s; animation-duration: 1.7s;"></span>
+                        <span class="bar" style="animation-delay: 0.48s; animation-duration: 1.0s;"></span>
+                        <span class="bar" style="animation-delay: 0.25s; animation-duration: 1.4s;"></span>
+                        <span class="bar" style="animation-delay: 0.38s; animation-duration: 1.2s;"></span>
+                        <span class="bar" style="animation-delay: 0.1s; animation-duration: 1.6s;"></span>
+                        <span class="bar" style="animation-delay: 0.45s; animation-duration: 1.1s;"></span>
+                        <span class="bar" style="animation-delay: 0.2s; animation-duration: 1.5s;"></span>
+                        <span class="bar" style="animation-delay: 0.3s; animation-duration: 1.3s;"></span>
+                    </div>
 
-                        <!-- Dirty Aesthetic - Corduroy -->
-                        <a href="https://www.instagram.com/p/DS8MzEnElmV/" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-                            <div class="work-item">
-                                <div class="work-item-header">
-                                    <div class="work-item-avatar">
-                                        <img src="IMAGES/WORK/DIRTYAESHETIC_LOGO.jpg" alt="Dirty Aesthetic">
-                                    </div>
-                                    <div class="work-item-username">@dirtyaestheticband</div>
-                                </div>
-                                <div class="work-item-image">
-                                    <video class="work-video" src="CLIPS/WORK/CORDUROY_CLIPS.mp4" muted loop playsinline preload="auto"></video>
-                                </div>
-                                <div class="work-item-content">
-                                    <p class="work-item-caption">
-                                        <strong>CORDUROY — LIVE AT THE ROXY</strong><br>
-                                        Music video edited from live performance footage of Dirty Aesthetic's single "Corduroy" at The Roxy.
-                                    </p>
-                                    <span class="work-item-link">View on Instagram →</span>
-                                </div>
-                            </div>
-                        </a>
+                    <p class="hero-tagline">Precision audio engineering &mdash; Sydney, Australia</p>
+
+                    <div class="hero-credits">
+                        <p class="hero-credits-label">As heard on releases by</p>
+                        <p class="hero-artists">
+                            FKA twigs<span class="divider">&middot;</span>Tame Impala<span class="divider">&middot;</span>Train
+                        </p>
                     </div>
                 </div>
             </section>
 
-            <!-- About Panel -->
+            <!-- Credits -->
+            <section id="credits" class="panel">
+                <div class="credits-container">
+                    <div class="credits-header">
+                        <div class="section-waveform" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <h2>Credits</h2>
+                        <p class="credits-intro">
+                            Select mixing, engineering, and songwriting credits.
+                        </p>
+                    </div>
+                    <div id="featured-credits"></div>
+                </div>
+            </section>
+
+            <!-- Deep Cuts -->
+            <section id="deepcuts" class="panel">
+                <div class="deepcuts-container">
+                    <div class="deepcuts-header">
+                        <div class="section-waveform" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <h2>Deep Cuts</h2>
+                        <p class="deepcuts-intro">
+                            Earlier work, underground releases, and other credits from the archive.
+                        </p>
+                    </div>
+                    <div id="deepcuts-verified"></div>
+                    <div class="deepcuts-section-label">Archive</div>
+                    <div id="deepcuts-archive"></div>
+                </div>
+            </section>
+
+            <!-- Services -->
+            <section id="services" class="panel">
+                <div class="services-container">
+                    <div class="section-waveform" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <h2>Services</h2>
+                    <p class="services-intro">
+                        From studio sessions to venue acoustics, every project gets the same
+                        level of precision and care.
+                    </p>
+
+                    <div class="service-block">
+                        <h3>Studio Engineering</h3>
+                        <p>
+                            Professional mixing and audio engineering for artists, labels, and
+                            producers. Every session is approached with the same precision, whether
+                            it's an independent release or a major-label project.
+                        </p>
+                        <ul class="service-list">
+                            <li>Mixing &amp; Summing</li>
+                            <li>Recording &amp; Tracking</li>
+                            <li>Audio Post-Production</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-block">
+                        <h3>Sound System Design</h3>
+                        <p>
+                            Custom speaker system design and installation for commercial and
+                            hospitality spaces. Engineered acoustics that transform the way a
+                            room sounds and feels.
+                        </p>
+                        <ul class="service-list">
+                            <li>Acoustic Analysis</li>
+                            <li>System Design</li>
+                            <li>Installation &amp; Calibration</li>
+                            <li>Consultation</li>
+                        </ul>
+                    </div>
+
+                    <div class="installations-section">
+                        <h3>Select Installations</h3>
+                        <p class="installations-intro">
+                            Sound systems designed and installed for hospitality venues across Sydney.
+                        </p>
+                        <div class="installations-grid">
+                            <div class="installation-item">
+                                <div class="installation-logo">
+                                    <img src="IMAGES/LOGO_SWICH.jpg" alt="S'WICH logo">
+                                </div>
+                                <div class="installation-info">
+                                    <div class="installation-name">S'WICH</div>
+                                    <div class="installation-location">Bondi Beach, Sydney</div>
+                                    <p class="installation-desc">
+                                        Full speaker system design and installation for the popular Bondi Beach restaurant.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="installation-item">
+                                <div class="installation-logo">
+                                    <img src="IMAGES/LOGO_CHAR.png" alt="Char Rotisserie logo">
+                                </div>
+                                <div class="installation-info">
+                                    <div class="installation-name">Char Rotisserie</div>
+                                    <div class="installation-location">Sydney</div>
+                                    <p class="installation-desc">
+                                        Sound system design and installation for the restaurant.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About -->
             <section id="about" class="panel">
                 <div class="about-wrapper">
                     <div class="about-left">
                         <div class="about-photo">
-                            <img src="ABOUT.jpg" alt="Jacob Nadal">
+                            <img src="IMAGES/ABOUT.jpg" alt="Mendy Stein">
                         </div>
                     </div>
                     <div class="about-content">
+                        <div class="section-waveform" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
                         <h2>About</h2>
                         <p>
-                            Jacob Nadal is a film photographer based in Vancouver, British Columbia, documenting the world through the deliberate eye of analog photography. The Traversal is an ongoing visual journey; an exploration of light, landscape, and the quiet moments that exist between destinations.
+                            Mendy Stein is a Sydney-based audio engineer and the founder of
+                            Stein Audio Solutions. A graduate of SAE&nbsp;Institute in Sydney
+                            with a degree in Audio Engineering, his credits span releases by
+                            FKA&nbsp;twigs, Tame&nbsp;Impala, Train, and Dirty&nbsp;Aesthetic&nbsp;&mdash;
+                            work that sits at the intersection of technical precision and artistic intuition.
                         </p>
                         <p>
-                            Working primarily with 35mm film, each image is a meditation on presence and place. From the rugged peaks of the Pacific Northwest to the golden hours along coastal shores, the work captures the essence of traversing through both geography and time.
+                            Beyond the studio, Mendy designs and builds custom speaker systems for
+                            restaurants and commercial spaces across Sydney, from initial
+                            acoustic analysis through to final calibration.
+                        </p>
+                        <p>
+                            Whether behind a mixing console or engineering speaker arrays for a
+                            restaurant floor, the approach is the same: every detail matters, every
+                            frequency has its place.
                         </p>
                         <p class="secret-text">
-                            P.S. You found the hidden text. That kind of attention to detail? Respect.
+                            P.S. If you found this, you've got a good ear for detail. Mendy would approve.
                         </p>
                     </div>
                 </div>
             </section>
 
-            <!-- Contact Panel -->
+            <!-- Contact -->
             <section id="contact" class="panel">
                 <div class="contact-content">
+                    <div class="section-waveform" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
                     <h2>Get in Touch</h2>
-                    <a href="mailto:jacob24@rogers.com">jacob24@rogers.com</a>
-                    <p class="contact-location">Vancouver, British Columbia</p>
+                    <a href="mailto:mail@mendystein.com">mail@mendystein.com</a>
+                    <p class="contact-location">Sydney, Australia</p>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
-        <button class="lightbox-close">CLOSE</button>
-        <img src="" alt="Enlarged view" id="lightboxImg">
-    </div>
-
     <script>
-        // Remove any auto-focus on page load
         window.addEventListener('load', () => {
-            if (document.activeElement) {
-                document.activeElement.blur();
-            }
+            if (document.activeElement) document.activeElement.blur();
         });
 
-        // Fix gallery layout jump - wait for images to load
-        const galleryGrid = document.querySelector('.gallery-grid');
-        const galleryImages = galleryGrid.querySelectorAll('img');
-        let imagesLoaded = 0;
-        
-        function checkAllImagesLoaded() {
-            imagesLoaded++;
-            if (imagesLoaded >= galleryImages.length) {
-                setTimeout(() => {
-                    galleryGrid.classList.add('loaded');
-                }, 100);
-            }
-        }
-
-        galleryImages.forEach(img => {
-            if (img.complete) {
-                checkAllImagesLoaded();
-            } else {
-                img.addEventListener('load', checkAllImagesLoaded);
-                img.addEventListener('error', checkAllImagesLoaded);
-            }
-        });
-
-        // Fallback: show after 2 seconds regardless
-        setTimeout(() => {
-            galleryGrid.classList.add('loaded');
-        }, 2000);
-
-        // Page loader
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.querySelector('.page-loader').classList.add('loaded');
             }, 800);
         });
 
-        // Panel navigation with URL hash support
+        const spotifySVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>';
+
+        const creditsData = {
+            featured: [
+                { artist: "Tame Impala & JENNIE", title: "Dracula (JENNIE Remix)", role: "Assistant Mixing Engineer", artwork: "IMAGES/dracula_remix.jpg", spotify: "https://open.spotify.com/search/Dracula%20JENNIE%20Remix%20Tame%20Impala%20JENNIE" },
+                { artist: "Train", title: "The Weekend", role: "Assistant Mixing Engineer", artwork: "IMAGES/the_weekend.jpg", spotify: "https://open.spotify.com/search/The%20Weekend%20Train" },
+                { artist: "FKA twigs", title: "Love Crimes", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Love%20Crimes%20FKA%20twigs" },
+                { artist: "FKA twigs", title: "Slushy", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Slushy%20FKA%20twigs" },
+                { artist: "FKA twigs", title: "Wild and Alone (feat. PinkPantheress)", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Wild%20and%20Alone%20FKA%20twigs%20PinkPantheress" },
+                { artist: "FKA twigs", title: "Cheap Hotel", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Cheap%20Hotel%20FKA%20twigs" },
+                { artist: "FKA twigs", title: "Touch a Girl", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Touch%20a%20Girl%20FKA%20twigs" },
+                { artist: "FKA twigs", title: "Sushi", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Sushi%20FKA%20twigs" },
+                { artist: "FKA twigs", title: "Lost All My Friends", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Lost%20All%20My%20Friends%20FKA%20twigs" },
+                { artist: "FKA twigs", title: "Stereo Boy", role: "Assistant Mixing Engineer", project: "EUSEXUA Afterglow", artwork: "IMAGES/slushy.jpg", spotify: "https://open.spotify.com/search/Stereo%20Boy%20FKA%20twigs" },
+                { artist: "Dirty Aesthetic", title: "Sugar Bottom", role: "Mixing Engineer, Mastering Engineer", artwork: "IMAGES/sugar_bottom.jpg", spotify: "https://open.spotify.com/search/Sugar%20Bottom%20Dirty%20Aesthetic" },
+                { artist: "Dirty Aesthetic", title: "Sugar on the Rocks", role: "Mixing Engineer, Mastering Engineer", artwork: "IMAGES/sugar_on_the_rocks.jpg", spotify: "https://open.spotify.com/search/Sugar%20on%20the%20Rocks%20Dirty%20Aesthetic" },
+                { artist: "Dirty Aesthetic", title: "Corduroy", role: "Mixing Engineer, Mastering Engineer", artwork: "IMAGES/sugar_on_the_rocks.jpg", spotify: "https://open.spotify.com/search/Corduroy%20Dirty%20Aesthetic" },
+                { artist: "Dirty Aesthetic", title: "Blue Roses", role: "Mastering Engineer", artwork: "IMAGES/blue_roses.jpg", spotify: "https://open.spotify.com/search/Blue%20Roses%20Dirty%20Aesthetic" },
+                { artist: "Dirty Aesthetic", title: "White Flag", role: "Mastering Engineer", artwork: "IMAGES/sugar_on_the_rocks.jpg", spotify: "https://open.spotify.com/search/White%20Flag%20Dirty%20Aesthetic" },
+                { artist: "Dirty Aesthetic", title: "While I Wonder", role: "Engineer", artwork: "IMAGES/while_i_wonder.jpg", spotify: "https://open.spotify.com/search/While%20I%20Wonder%20Dirty%20Aesthetic" },
+                { artist: "Flour Power", title: "Cow", role: "Producer", artwork: "IMAGES/cow.jpg", spotify: "https://open.spotify.com/search/Cow%20Flour%20Power" }
+            ],
+            verified: [
+                { artist: "Point Piper Yacht Club", title: "If She", role: "Songwriter", artwork: "IMAGES/if_she.jpg", spotify: "https://open.spotify.com/search/If%20She%20Point%20Piper%20Yacht%20Club" },
+                { artist: "Point Piper Yacht Club", title: "Right Time", role: "Songwriter", artwork: "IMAGES/right_time.jpg", spotify: "https://open.spotify.com/search/Right%20Time%20Point%20Piper%20Yacht%20Club" },
+                { artist: "Point Piper Yacht Club", title: "Love You Girl", role: "Songwriter", artwork: "IMAGES/love_you_girl.jpg", spotify: "https://open.spotify.com/search/Love%20You%20Girl%20Point%20Piper%20Yacht%20Club" },
+                { artist: "Roze feat. Point Piper Yacht Club", title: "Spring to Summer", role: "Songwriter", artwork: "IMAGES/spring_to_summer.jpg", spotify: "https://open.spotify.com/search/Spring%20to%20Summer%20Roze%20Point%20Piper%20Yacht%20Club" },
+                { artist: "Roze feat. Point Piper Yacht Club", title: "Wednesday Evening", role: "Songwriter", artwork: "IMAGES/wednesday_evening.jpg", spotify: "https://open.spotify.com/search/Wednesday%20Evening%20Roze%20Point%20Piper%20Yacht%20Club" },
+                { artist: "Roze", title: "Colours (Interlude)", role: "Songwriter", artwork: "IMAGES/colours_interlude.jpg", spotify: "https://open.spotify.com/search/Colours%20Interlude%20Roze" },
+                { artist: "J Satty", title: "808 Shit (Intro)", role: "Mastering Engineer", spotify: "https://open.spotify.com/search/808%20Shit%20Intro%20J-Satty" },
+                { artist: "J Satty", title: "Real One", role: "Mastering Engineer", spotify: "https://open.spotify.com/search/Real%20One%20J-Satty" },
+                { artist: "J Satty feat. Young Finny", title: "No Trust", role: "Mastering Engineer", spotify: "https://open.spotify.com/search/No%20Trust%20J-Satty%20Young%20Finny" },
+                { artist: "Young Finny", title: "Lost Boy", role: "Mastering Engineer", spotify: "https://open.spotify.com/search/Lost%20Boy%20Young%20Finny" },
+                { artist: "Young Finny", title: "BB", role: "Songwriter, Mastering Engineer", spotify: "https://open.spotify.com/search/BB%20Young%20Finny" },
+                { artist: "Chupapi", title: "That Don\u2019t Mean a Thing", role: "Songwriter, Mastering Engineer", spotify: "https://open.spotify.com/search/That%20Don't%20Mean%20a%20Thing%20Chupapi" },
+                { artist: "Chupapi feat. So Low", title: "Secrets", role: "Songwriter, Mastering Engineer", spotify: "https://open.spotify.com/search/Secrets%20Chupapi%20So%20Low" },
+                { artist: "Chupapi", title: "Love Song, Dear", role: "Songwriter, Producer", spotify: "https://open.spotify.com/search/Love%20Song%20Dear%20Chupapi" }
+            ],
+            archive: [
+                { artist: "Mendy Noah Stein", title: "Want Me", spotify: "https://open.spotify.com/search/Want%20Me%20Mendy%20Noah%20Stein" },
+                { artist: "Chupapi", title: "Beneath Her Heart", spotify: "https://open.spotify.com/search/Beneath%20Her%20Heart%20Chupapi" },
+                { artist: "Chad Walt & So Low", title: "I\u2019m Gone", spotify: "https://open.spotify.com/search/I'm%20Gone%20Chad%20Walt%20So%20Low" },
+                { artist: "So Low & Chad Walt", title: "Seasick", spotify: "https://open.spotify.com/search/Seasick%20So%20Low%20Chad%20Walt" },
+                { artist: "Chad Walt", title: "ILL", spotify: "https://open.spotify.com/search/ILL%20Chad%20Walt" },
+                { artist: "Young Finny", title: "Higher", spotify: "https://open.spotify.com/search/Higher%20Young%20Finny" },
+                { artist: "Chupapi & J Satty", title: "On a Roll", spotify: "https://open.spotify.com/search/On%20a%20Roll%20Chupapi%20J-Satty" },
+                { artist: "Chad Walt", title: "Soul", spotify: "https://open.spotify.com/search/Soul%20Chad%20Walt" },
+                { artist: "Chad Walt", title: "Flown Away (Interlude)", spotify: "https://open.spotify.com/search/Flown%20Away%20Interlude%20Chad%20Walt" },
+                { artist: "Young Finny, Mawiio, Davy", title: "Talking Funny", spotify: "https://open.spotify.com/search/Talking%20Funny%20Young%20Finny%20Mawiio%20Davy" },
+                { artist: "Young Finny, Chupapi, J Satty", title: "Monster", spotify: "https://open.spotify.com/search/Monster%20Young%20Finny%20Chupapi%20J-Satty" },
+                { artist: "J Satty", title: "Something New", spotify: "https://open.spotify.com/search/Something%20New%20J-Satty" },
+                { artist: "J Satty", title: "Foosball (Interlude)", spotify: "https://open.spotify.com/search/Foosball%20Interlude%20J-Satty" },
+                { artist: "Chupapi & So Low", title: "Minute", spotify: "https://open.spotify.com/search/Minute%20Chupapi%20So%20Low" },
+                { artist: "Chupapi", title: "Lock It", spotify: "https://open.spotify.com/search/Lock%20It%20Chupapi" },
+                { artist: "Chad Walt", title: "What Is Love (Interlude)", spotify: "https://open.spotify.com/search/What%20Is%20Love%20Interlude%20Chad%20Walt" },
+                { artist: "Ra1ny Da3 & J Satty", title: "Early Morning", spotify: "https://open.spotify.com/search/Early%20Morning%20Ra1ny%20Da3%20J-Satty" },
+                { artist: "Almighty $lade & J Satty", title: "The Show", spotify: "https://open.spotify.com/search/The%20Show%20Almighty%20%24lade%20J-Satty" },
+                { artist: "Young Finny", title: "Her", spotify: "https://open.spotify.com/search/Her%20Young%20Finny" },
+                { artist: "Young Finny & Chupapi", title: "One Night Stand", spotify: "https://open.spotify.com/search/One%20Night%20Stand%20Young%20Finny%20Chupapi" },
+                { artist: "Young Finny", title: "No No", spotify: "https://open.spotify.com/search/No%20No%20Young%20Finny" },
+                { artist: "Young Finny", title: "G0N3", spotify: "https://open.spotify.com/search/G0N3%20Young%20Finny" },
+                { artist: "Young Finny", title: "Don\u2019t Listen Sober", spotify: "https://open.spotify.com/search/Don't%20Listen%20Sober%20Young%20Finny" }
+            ]
+        };
+
+        function groupByArtist(credits) {
+            const groups = [];
+            let current = null;
+            for (const c of credits) {
+                if (!current || current.artist !== c.artist) {
+                    current = { artist: c.artist, project: c.project || null, tracks: [] };
+                    groups.push(current);
+                }
+                if (!current.project && c.project) current.project = c.project;
+                current.tracks.push(c);
+            }
+            return groups;
+        }
+
+        function renderGroups(credits, containerId, isArchive) {
+            const container = document.getElementById(containerId);
+            const groups = groupByArtist(credits);
+            let html = '';
+
+            for (const group of groups) {
+                html += '<div class="credit-group">';
+                html += '<div class="credit-group-name">' + group.artist + '</div>';
+                if (group.project) {
+                    html += '<div class="credit-group-project">' + group.project + '</div>';
+                }
+                for (const track of group.tracks) {
+                    const cls = isArchive ? ' unverified' : '';
+                    const hasArt = !!track.artwork;
+                    html += '<div class="credit-track' + cls + (hasArt ? '' : ' no-art') + '">';
+                    if (hasArt) {
+                        html += '<div class="credit-track-art"><img src="' + track.artwork + '" alt="' + track.title + '" loading="lazy"></div>';
+                    }
+                    html += '<span class="credit-track-title">' + track.title + '</span>';
+                    html += '<span class="credit-track-role">' + (track.role || 'Credited') + '</span>';
+                    html += '<a href="' + track.spotify + '" target="_blank" rel="noopener noreferrer" class="credit-track-link" title="Find on Spotify">' + spotifySVG + '</a>';
+                    html += '</div>';
+                }
+                html += '</div>';
+            }
+
+            container.innerHTML = html;
+        }
+
+        renderGroups(creditsData.featured, 'featured-credits', false);
+        renderGroups(creditsData.verified, 'deepcuts-verified', false);
+        renderGroups(creditsData.archive, 'deepcuts-archive', true);
+
         const navLinks = document.querySelectorAll('.nav-links a');
         const panels = document.querySelectorAll('.panel');
 
         function showPanel(targetPanel) {
-            // Update active nav link
             navLinks.forEach(l => l.classList.remove('active'));
-            const activeLink = document.querySelector(`[data-panel="${targetPanel}"]`);
+            const activeLink = document.querySelector('.nav-links [data-panel="' + targetPanel + '"]');
             if (activeLink) activeLink.classList.add('active');
 
-            // Update active panel
             panels.forEach(panel => {
                 panel.classList.remove('active');
                 if (panel.id === targetPanel) {
                     panel.classList.add('active');
-                    
-                    // Auto-play work videos when Work panel is shown
-                    if (targetPanel === 'work') {
-                        const workVideos = document.querySelectorAll('#work .work-video');
-                        workVideos.forEach(video => {
-                            setTimeout(() => video.play().catch(() => {}), 100);
-                        });
-                    }
                 }
             });
         }
 
-        // Handle nav link clicks
         navLinks.forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -1034,222 +1339,29 @@
             });
         });
 
-        // Handle URL hash on load and hash changes
+        const deepCutsTrigger = document.querySelector('.deep-cuts-trigger');
+        if (deepCutsTrigger) {
+            deepCutsTrigger.addEventListener('click', (e) => {
+                e.preventDefault();
+                window.location.hash = 'deepcuts';
+                showPanel('deepcuts');
+            });
+        }
+
         function handleHashChange() {
-            const hash = window.location.hash.slice(1) || 'overview';
+            const hash = window.location.hash.slice(1) || 'home';
             showPanel(hash);
         }
 
         window.addEventListener('hashchange', handleHashChange);
-        handleHashChange(); // Run on page load
+        handleHashChange();
 
-        // Logo click - go back to overview
         const logo = document.querySelector('.logo');
         logo.addEventListener('click', (e) => {
             e.preventDefault();
-            window.location.hash = 'overview';
-            showPanel('overview');
+            window.location.hash = 'home';
+            showPanel('home');
         });
-
-        // Lightbox
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const galleryItems = document.querySelectorAll('.gallery-item img');
-
-        galleryItems.forEach(img => {
-            img.addEventListener('click', () => {
-                lightboxImg.src = img.src;
-                lightbox.classList.add('active');
-            });
-        });
-
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeLightbox();
-        });
-
-        // Robust video loading and autoplay
-        const videos = document.querySelectorAll('.gallery-video video');
-
-        function forceFirstFrame(video) {
-            if (video.readyState >= 2) {
-                video.currentTime = 0.001;
-                return;
-            }
-            video.addEventListener('loadeddata', () => {
-                video.currentTime = 0.001;
-            }, { once: true });
-
-            if (video.readyState === 0) {
-                video.load();
-            }
-        }
-
-        videos.forEach(video => {
-            forceFirstFrame(video);
-
-            video.addEventListener('error', () => {
-                setTimeout(() => {
-                    video.load();
-                    forceFirstFrame(video);
-                }, 2000);
-            }, { once: true });
-        });
-
-        function playVisibleVideos() {
-            videos.forEach(video => {
-                const rect = video.getBoundingClientRect();
-                const inView = rect.top < window.innerHeight && rect.bottom > 0;
-                if (inView) {
-                    if (video.readyState >= 2) {
-                        video.play().catch(() => {});
-                    } else {
-                        video.addEventListener('canplay', () => {
-                            const r = video.getBoundingClientRect();
-                            if (r.top < window.innerHeight && r.bottom > 0) {
-                                video.play().catch(() => {});
-                            }
-                        }, { once: true });
-                    }
-                } else {
-                    video.pause();
-                }
-            });
-        }
-
-        const overviewPanel = document.getElementById('overview');
-        overviewPanel.addEventListener('scroll', playVisibleVideos);
-
-        setTimeout(playVisibleVideos, 500);
-        setTimeout(playVisibleVideos, 1500);
-        setTimeout(playVisibleVideos, 3000);
-
-        // Video click/tap for fullscreen with sound - with scroll detection
-        videos.forEach(video => {
-            // Make videos tappable on iOS
-            video.setAttribute('playsinline', '');
-            video.style.cursor = 'pointer';
-            
-            let touchStartY = 0;
-            let touchStartTime = 0;
-            let hasMoved = false;
-            
-            // Track touch start
-            video.addEventListener('touchstart', (e) => {
-                touchStartY = e.touches[0].clientY;
-                touchStartTime = Date.now();
-                hasMoved = false;
-            }, { passive: true });
-            
-            // Track if user is scrolling
-            video.addEventListener('touchmove', (e) => {
-                const touchMoveY = e.touches[0].clientY;
-                const distance = Math.abs(touchMoveY - touchStartY);
-                if (distance > 10) { // If moved more than 10px, it's a scroll
-                    hasMoved = true;
-                }
-            }, { passive: true });
-            
-            // Only trigger fullscreen on intentional tap (not scroll)
-            const handleVideoTap = (e) => {
-                const touchDuration = Date.now() - touchStartTime;
-                
-                // If it's a touch event and user scrolled or held too long, ignore
-                if (e.type === 'touchend' && (hasMoved || touchDuration > 500)) {
-                    return;
-                }
-                
-                e.preventDefault();
-                e.stopPropagation();
-                
-                // Unmute
-                video.muted = false;
-                
-                // Try different fullscreen methods
-                if (video.webkitEnterFullscreen) {
-                    // iOS Safari
-                    video.webkitEnterFullscreen();
-                } else if (video.requestFullscreen) {
-                    video.requestFullscreen();
-                } else if (video.webkitRequestFullscreen) {
-                    video.webkitRequestFullscreen();
-                } else if (video.mozRequestFullScreen) {
-                    video.mozRequestFullScreen();
-                } else {
-                    // Fallback: just play with sound if fullscreen not supported
-                    video.play();
-                }
-            };
-            
-            video.addEventListener('click', handleVideoTap);
-            video.addEventListener('touchend', handleVideoTap);
-        });
-        
-        // Ensure videos are interactive on iOS
-        document.querySelectorAll('.gallery-video').forEach(container => {
-            container.style.cursor = 'pointer';
-        });
-
-        // Work videos - unmute on hover, always playing
-        const workVideos = document.querySelectorAll('.work-video');
-        
-        // Function to initialize work video playback
-        function initWorkVideos() {
-            workVideos.forEach(video => {
-                if (video.paused) {
-                    video.play().catch(() => {});
-                }
-            });
-        }
-        
-        workVideos.forEach(video => {
-            const workItem = video.closest('.work-item');
-            
-            // Try to play immediately when loaded
-            video.addEventListener('loadeddata', () => {
-                video.play().catch(() => {});
-            });
-            
-            // Prevent video from pausing - but with a small delay to avoid conflicts
-            video.addEventListener('pause', (e) => {
-                setTimeout(() => {
-                    if (video.paused) {
-                        video.play().catch(() => {});
-                    }
-                }, 50);
-            });
-            
-            // Audio control on hover - don't interrupt playback
-            workItem.addEventListener('mouseenter', () => {
-                video.muted = false;
-                video.volume = 0.7;
-                if (video.paused) {
-                    video.play().catch(() => {});
-                }
-            });
-            
-            workItem.addEventListener('mouseleave', () => {
-                video.muted = true;
-            });
-        });
-        
-        // Initialize videos when Work panel becomes active
-        const workPanel = document.getElementById('work');
-        const workObserver = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.target.classList.contains('active')) {
-                    setTimeout(initWorkVideos, 200);
-                }
-            });
-        });
-        workObserver.observe(workPanel, { attributes: true, attributeFilter: ['class'] });
-        
-        // Also try to initialize on any user interaction
-        document.addEventListener('click', initWorkVideos, { once: false });
-        document.addEventListener('touchstart', initWorkVideos, { once: false });
     </script>
 </body>
 </html>
